@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* In Tailwind v4, we define theme variables here if needed.
+  The standard colors (neutral, amber, etc.) are included by default.
+*/
+
+@theme {
+  /* You can set default font families here if you imported fonts like Inter */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Custom Utility for the Dot Grid 
+  (Tailwind v4 allows standard CSS alongside the framework easily) 
+*/
+@layer utilities {
+  .bg-dot-pattern {
+    /* 1. Creates a small 1.5px circle 
+       2. Spaced 24px apart
+    */
+    background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+    
+    /* Fades out at the bottom */
+    mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+  }
+  
+  .bg-grid-pattern {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 30px 30px;
+    mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+  }
+  
+  /* This is a helper to hide scrollbars but keep functionality 
+    (useful for horizontal scrolls if you add them later)
+  */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Global resets */
+body {
+  background-color: black;
+  color: white;
+}
