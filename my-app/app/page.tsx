@@ -13,31 +13,32 @@ import {
   Settings 
 } from 'lucide-react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-
+import { motion, Variants } from 'framer-motion'; // Import Variants
 // Import your custom components
 // Make sure these files exist in your /components folder as previously discussed
 import InteractiveGrid from '@/components/InteractiveGrid';
 import LogoTicker from '@/components/LogoTicker';
 
 // --- Animation Variants ---
-const fadeInUp = {
+const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 40 },
   visible: { 
     opacity: 1, 
     y: 0, 
-    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } 
+    transition: { 
+      duration: 0.8, 
+      ease: [0.22, 1, 0.36, 1] // If this still errors, use: [0.22, 1, 0.36, 1] as const
+    } 
   }
 };
 
-const staggerContainer = {
+const staggerContainer: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: { staggerChildren: 0.2 }
   }
 };
-
 // --- Reusable Components (Local) ---
 const Button = ({ 
   children, 
